@@ -1,0 +1,237 @@
+:root{
+  --green:#1cb81c;
+  --brown:#2f2018;
+  --light:#e7e3dd;
+  --bg:#f6f3ef;
+  --card:#ffffff;
+  --temp:#d35400;
+  --batt:#1e88e5;
+  --flow:#009688;
+}
+
+/* BASE */
+*{
+  box-sizing:border-box;
+  border-radius:0;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  font-family:system-ui, Arial, sans-serif;
+  background:var(--bg);
+  color:var(--brown);
+  padding:20px;
+}
+
+/* CARTE PRINCIPALE */
+.card{
+  background:var(--card);
+  width:min(1050px, 100%);
+  padding:20px;
+  border:1px solid var(--light);
+  display:flex;
+  gap:20px;
+  align-items:flex-start;
+}
+
+/* MENU GAUCHE */
+.controls{
+  width:170px;
+  flex-shrink:0;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.navTitle{
+  font-size:14px;
+  font-weight:700;
+  color:var(--brown);
+  margin-bottom:4px;
+}
+
+/* BOUTONS */
+.btn{
+  border:1px solid var(--light);
+  background:#ffffff;
+  padding:12px 14px;
+  font-weight:700;
+  cursor:pointer;
+  color:var(--brown);
+}
+
+.btn:hover{
+  background:#f0f0f0;
+}
+
+.btn.active{
+  background:var(--green);
+  color:#fff;
+  border-color:var(--green);
+}
+
+/* CONTENU */
+.content{
+  flex:1;
+}
+
+.page{
+  width:100%;
+}
+
+/* TITRES */
+.title{
+  font-size:22px;
+  font-weight:800;
+  color:var(--brown);
+  margin-bottom:18px;
+}
+
+/* BOITE SECTION */
+.sectionBox{
+  background:#ffffff;
+  border:1px solid var(--light);
+  padding:16px;
+  min-height:120px;
+}
+
+/* GRILLE JAUGES */
+.gauges{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:16px;
+}
+
+/* CARTE JAUGE */
+.gaugeWrap{
+  background:#ffffff;
+  border:1px solid var(--light);
+  padding:14px 10px;
+}
+
+/* LABEL */
+.label{
+  font-size:12px;
+  font-weight:700;
+  color:var(--brown);
+  margin-bottom:10px;
+  text-align:center;
+}
+
+/* JAUGE CIRCULAIRE */
+.gauge{
+  --v:0;
+  width:130px;
+  height:130px;
+  margin:0 auto 8px;
+  border-radius:50%;
+  background:
+    conic-gradient(
+      var(--green) calc(var(--v) * 1%),
+      var(--light) 0
+    );
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+
+.gauge::after{
+  content:"";
+  width:100px;
+  height:100px;
+  background:#ffffff;
+  border:1px solid var(--light);
+  border-radius:50%;
+}
+
+.value{
+  position:absolute;
+  font-size:22px;
+  font-weight:800;
+  color:var(--green);
+  z-index:1;
+  text-align:center;
+}
+
+/* TEMP */
+.gauge.temp{
+  background:
+    conic-gradient(
+      var(--temp) calc(var(--v) * 1%),
+      var(--light) 0
+    );
+}
+
+.gauge.temp .value{
+  color:var(--temp);
+}
+
+/* BATTERIE */
+.gauge.batt{
+  background:
+    conic-gradient(
+      var(--batt) calc(var(--v) * 1%),
+      var(--light) 0
+    );
+}
+
+.gauge.batt .value{
+  color:var(--batt);
+}
+
+/* DÉBIT */
+.gauge.flow{
+  background:
+    conic-gradient(
+      var(--flow) calc(var(--v) * 1%),
+      var(--light) 0
+    );
+}
+
+.gauge.flow .value{
+  color:var(--flow);
+  font-size:18px;
+}
+
+/* ETAT */
+.state{
+  font-size:12px;
+  color:var(--brown);
+  margin-top:6px;
+  text-align:center;
+}
+
+/* MESSAGE */
+.hint{
+  margin-top:14px;
+  font-size:12px;
+  color:#be5f0b;
+}
+
+/* GRAPHE */
+#sensorChart{
+  width:100%;
+  display:block;
+}
+
+/* RESPONSIVE */
+@media (max-width:900px){
+
+  .card{
+    flex-direction:column;
+  }
+
+  .controls{
+    width:100%;
+    flex-direction:row;
+    flex-wrap:wrap;
+  }
+
+  .gauges{
+    grid-template-columns:1fr;
+  }
+
+}

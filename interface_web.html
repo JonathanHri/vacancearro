@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capteurs - Humidité du sol</title>
+  <link rel="stylesheet" href="d.css">
+</head>
+<body>
+
+  <!-- Charger Socket.IO en premier -->
+  <script src="/socket.io/socket.io.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+  <!-- Tes scripts -->
+  <script src="web.js"></script>
+  <script src="main.js"></script>
+
+<script>
+  const socket = io("http://localhost:3000");
+
+  socket.on("connect", () => {
+    console.log("SOCKET CONNECTÉ !");
+  });
+
+  socket.on("meatdata", (data) => {
+    console.log("Données reçues :", data);
+  });
+</script>
+</body>
+</html>
